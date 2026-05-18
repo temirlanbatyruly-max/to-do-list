@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do list</title>
+</head>
+<body>
+    <h1>To Do List</h1>
+    <div class="todo">
+        <input type="text" placeholder="To do list">
+        <img src="images/icons8-plus-50.png" class="icon-plus">
+    </div>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+        .icon-plus {
+            width: 20px;
+            cursor: pointer;
+        }
+        .todo {
+            display: flex;
+            width: 50%;
+            background-color: transparent;
+            border: 1px solid black;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        input {
+            border: none;
+            outline: none;
+            width: 100%;
+        }
+    </style>
+    <script>
+const input = document.querySelector('input');
+const iconPlus = document.querySelector('.icon-plus');
+
+iconPlus.addEventListener('click', function() {
+    let text = input.value;
+
+    if (text === "") return;
+
+    const div = document.createElement('div');
+    div.style.display = 'flex';
+    div.style.justifyContent = 'space-between';
+    div.style.alignItems = 'center';
+    div.style.borderRadius = '10px';
+    div.style.margin = '10px';
+    div.style.padding = '20px';
+
+    const color = "#" + Math.floor(Math.random()*16777215).toString(16);
+    div.style.backgroundColor = color;
+
+    const p = document.createElement('p');
+    p.textContent = text;
+
+    const deleteBtn = document.createElement('img');
+    deleteBtn.src = "images/icons8-delete-50.png";
+    deleteBtn.classList.add("icon-delete");
+    deleteBtn.style.width = "20px";
+    deleteBtn.style.cursor = "pointer";
+
+    deleteBtn.addEventListener('click', function() {
+        div.remove();
+    });
+
+    div.appendChild(p);
+    div.appendChild(deleteBtn);
+
+    document.body.appendChild(div);
+});
+</script>
+</body>
+</html>
